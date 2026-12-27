@@ -1,33 +1,34 @@
 # CTGd Clock
 
-Zegar na Arduino Nano ATmega328P z czterocyfrowym wyświetlaczem TM1637.
+An Arduino Nano ATmega328P clock with a 4-digit TM1637 display.
 
-## Podłączenie
+## Wiring
 
 | TM1637 | Arduino Nano |
-|---|---|
+| --- | --- |
 | CLK | D12 |
 | DIO | D11 |
 | VCC | 5V |
 | GND | GND |
 
-## Ustawianie czasu
+## Setting the Time
 
-Otwórz monitor portu szeregowego dla `/dev/ttyUSB0` z prędkością `115200` baud i zakończeniem linii `Newline`. Wpisz czas w formacie 24-godzinnym:
+Open the serial monitor for `/dev/ttyUSB0` at `115200` baud with `Newline` line endings. Enter the time in 24-hour format:
 
-- `HH:MM` — na przykład `20:00`
-- `HH:MM:SS`
-- `HH:MM:SS.mmm`
+* `HH:MM` — for example, `20:00`
+* `HH:MM:SS`
+* `HH:MM:SS.mmm`
 
-Nano potwierdzi ustawienie linią `OK ...`. Przed ustawieniem czasu wyświetla `----`. Zegar odmierza czas programowo i po zaniku zasilania wymaga ponownego ustawienia.
+The Nano confirms the setting with an `OK ...` line. Before the time is set, it displays `----`. The clock tracks time in software and requires resetting after a power loss.
 
-## Budowanie i wgrywanie
+## Building and Uploading
 
-Projekt jest skonfigurowany dla PlatformIO:
+The project is configured for PlatformIO:
 
 ```sh
 platformio run -e nanoatmega328
 platformio run -e nanoatmega328 -t upload
+
 ```
 
-Zależność TM1637 jest pobierana z oficjalnego repozytorium biblioteki.
+The TM1637 dependency is fetched from the official library repository.
